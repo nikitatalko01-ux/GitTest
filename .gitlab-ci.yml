@@ -1,0 +1,16 @@
+stages:
+  - build
+  - test
+
+build_job:
+  stage: build
+  script:
+    - echo "Собираем проект..."
+    - mkdir build
+    - touch build/result.txt
+
+test_job:
+  stage: test
+  script:
+    - echo "Запуск тестов..."
+    - grep "result" build/result.txt
