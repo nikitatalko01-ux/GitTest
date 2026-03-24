@@ -1,0 +1,61 @@
+$ git add touch file.txt
+fatal: not a git repository (or any of the parent directories): .git
+
+Никита@DESKTOP-AK98P4C MINGW64 /c/GitRepo/second
+$ git add file.txt
+fatal: not a git repository (or any of the parent directories): .git
+
+Никита@DESKTOP-AK98P4C MINGW64 /c/GitRepo/second
+$ git add touchfile.txt
+fatal: not a git repository (or any of the parent directories): .git
+
+Никита@DESKTOP-AK98P4C MINGW64 /c/GitRepo/second
+$ ^C
+
+Никита@DESKTOP-AK98P4C MINGW64 /c/GitRepo/second
+$ git init
+Initialized empty Git repository in C:/GitRepo/second/.git/
+
+Никита@DESKTOP-AK98P4C MINGW64 /c/GitRepo/second (master)
+$ touchfile.txt
+bash: touchfile.txt: command not found
+
+Никита@DESKTOP-AK98P4C MINGW64 /c/GitRepo/second (master)
+$ touch touchfile.txt
+
+Никита@DESKTOP-AK98P4C MINGW64 /c/GitRepo/second (master)
+$ git add touchfile.txt
+
+Никита@DESKTOP-AK98P4C MINGW64 /c/GitRepo/second (master)
+$ git commit -m "Добавлен новый файл"
+[master (root-commit) 46777a4] Добавлен новый файл
+ 1 file changed, 1 insertion(+)
+ create mode 100644 touchfile.txt
+
+Никита@DESKTOP-AK98P4C MINGW64 /c/GitRepo/second (master)
+$ git commit -m "Второй репозиторий готов"
+On branch master
+nothing to commit, working tree clean
+
+Никита@DESKTOP-AK98P4C MINGW64 /c/GitRepo/second (master)
+$ git reset --soft HEAD~1
+fatal: ambiguous argument 'HEAD~1': unknown revision or path not in the working
+tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+Никита@DESKTOP-AK98P4C MINGW64 /c/GitRepo/second (master)
+$ git commit --amend -m "Второй репозиторий готов"
+[master 07d0a0d] Второй репозиторий готов
+ Date: Sun Mar 8 17:08:15 2026 +0300
+ 1 file changed, 1 insertion(+)
+ create mode 100644 touchfile.txt
+
+Никита@DESKTOP-AK98P4C MINGW64 /c/GitRepo/second (master)
+$ git log
+commit 07d0a0deb548e48eef3f75d01cc0afafd20be622 (HEAD -> master)
+Author: Талько Никита1 <nikitatalko01@gmail.com>
+Date:   Sun Mar 8 17:08:15 2026 +0300
+
+    Второй репозиторий готов
+
